@@ -25,6 +25,8 @@ export interface Task {
     category?: CandidApi.tasks.TaskCategory;
     configurableRuleId?: CandidApi.ConfigurableRuleId;
     persistedRuleId?: CandidApi.RuleId;
+    agentJobId?: CandidApi.AgentJobId;
+    insightId?: CandidApi.InsightId;
     organizationId?: CandidApi.OrganizationId;
     /** The ID of the user that created the task. */
     createdBy?: CandidApi.UserId;

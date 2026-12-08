@@ -24,6 +24,10 @@ export const CreateSuperbillRequest: core.serialization.Schema<
         "include_unfinalized_claim_financials",
         core.serialization.boolean().optional(),
     ),
+    includeTransactionDetail: core.serialization.property(
+        "include_transaction_detail",
+        core.serialization.boolean().optional(),
+    ),
 });
 
 export declare namespace CreateSuperbillRequest {
@@ -35,5 +39,6 @@ export declare namespace CreateSuperbillRequest {
         output_format?: SuperbillOutputFormat.Raw | null;
         include_merged_patient_data?: boolean | null;
         include_unfinalized_claim_financials?: boolean | null;
+        include_transaction_detail?: boolean | null;
     }
 }

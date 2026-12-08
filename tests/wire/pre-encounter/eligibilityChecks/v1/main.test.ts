@@ -2378,4 +2378,101 @@ describe("V1Client", () => {
             rawResponse: expect.any(Object),
         });
     });
+
+    test("mbi-lookup", async () => {
+        const server = mockServerPool.createServer();
+        mockOAuthScheme(server);
+
+        const client = new CandidApiClient({
+            maxRetries: 0,
+            clientId: "YOUR_CLIENT_ID",
+            clientSecret: "YOUR_CLIENT_SECRET",
+            environment: { candidApi: server.baseUrl, preEncounter: server.baseUrl },
+        });
+        const rawRequestBody = {
+            provider: { npi: "npi" },
+            subscriber: { first_name: "first_name", last_name: "last_name", date_of_birth: "date_of_birth" },
+        };
+        const rawResponseBody = {
+            mbi: "mbi",
+            part_a_status: "part_a_status",
+            part_a_effective_date: "2023-01-15",
+            part_b_status: "part_b_status",
+            part_b_effective_date: "2023-01-15",
+            medicare_advantage_plan: "medicare_advantage_plan",
+            errors: [
+                {
+                    "field?": "field?",
+                    "description?": "description?",
+                    "location?": "location?",
+                    "possibleResolutions?": "possibleResolutions?",
+                    "code?": "code?",
+                    "followupAction?": "followupAction?",
+                },
+                {
+                    "field?": "field?",
+                    "description?": "description?",
+                    "location?": "location?",
+                    "possibleResolutions?": "possibleResolutions?",
+                    "code?": "code?",
+                    "followupAction?": "followupAction?",
+                },
+            ],
+            raw_response: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/eligibility-checks/v1/mbi-lookup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.preEncounter.eligibilityChecks.v1.mbiLookup({
+            provider: {
+                npi: "npi",
+            },
+            subscriber: {
+                firstName: "first_name",
+                lastName: "last_name",
+                dateOfBirth: "date_of_birth",
+            },
+        });
+        expect(response).toEqual({
+            body: {
+                mbi: "mbi",
+                partAStatus: "part_a_status",
+                partAEffectiveDate: "2023-01-15",
+                partBStatus: "part_b_status",
+                partBEffectiveDate: "2023-01-15",
+                medicareAdvantagePlan: "medicare_advantage_plan",
+                errors: [
+                    {
+                        field: "field?",
+                        description: "description?",
+                        location: "location?",
+                        possibleResolutions: "possibleResolutions?",
+                        code: "code?",
+                        followupAction: "followupAction?",
+                    },
+                    {
+                        field: "field?",
+                        description: "description?",
+                        location: "location?",
+                        possibleResolutions: "possibleResolutions?",
+                        code: "code?",
+                        followupAction: "followupAction?",
+                    },
+                ],
+                rawResponse: {
+                    key: "value",
+                },
+            },
+            ok: true,
+            headers: expect.any(Object),
+            rawResponse: expect.any(Object),
+        });
+    });
 });

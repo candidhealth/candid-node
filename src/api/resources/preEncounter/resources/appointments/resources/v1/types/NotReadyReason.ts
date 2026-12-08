@@ -16,6 +16,7 @@ export const NotReadyReason = {
     NewInsurance: "NEW_INSURANCE",
     PriorAppointmentNotReady: "PRIOR_APPOINTMENT_NOT_READY",
     NoCoverage: "NO_COVERAGE",
+    CopayUpdated: "COPAY_UPDATED",
     Error: "ERROR",
     Manual: "MANUAL",
 } as const;

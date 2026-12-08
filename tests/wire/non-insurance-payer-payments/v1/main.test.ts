@@ -34,6 +34,8 @@ describe("V1Client", () => {
                             address2: "address2",
                             city: "city",
                             state: "AA",
+                            country: "country",
+                            administrative_area: "administrative_area",
                             zip_code: "zip_code",
                         },
                         clinical_trials: [
@@ -112,6 +114,8 @@ describe("V1Client", () => {
                             address2: "address2",
                             city: "city",
                             state: "AA",
+                            country: "country",
+                            administrative_area: "administrative_area",
                             zip_code: "zip_code",
                         },
                         clinical_trials: [
@@ -211,6 +215,8 @@ describe("V1Client", () => {
                                 address2: "address2",
                                 city: "city",
                                 state: "AA",
+                                country: "country",
+                                administrativeArea: "administrative_area",
                                 zipCode: "zip_code",
                             },
                             clinicalTrials: [
@@ -307,6 +313,8 @@ describe("V1Client", () => {
                                 address2: "address2",
                                 city: "city",
                                 state: "AA",
+                                country: "country",
+                                administrativeArea: "administrative_area",
                                 zipCode: "zip_code",
                             },
                             clinicalTrials: [
@@ -420,6 +428,8 @@ describe("V1Client", () => {
                     address2: "address2",
                     city: "city",
                     state: "AA",
+                    country: "country",
+                    administrative_area: "administrative_area",
                     zip_code: "zip_code",
                 },
                 clinical_trials: [
@@ -515,6 +525,8 @@ describe("V1Client", () => {
                         address2: "address2",
                         city: "city",
                         state: "AA",
+                        country: "country",
+                        administrativeArea: "administrative_area",
                         zipCode: "zip_code",
                     },
                     clinicalTrials: [
@@ -633,6 +645,8 @@ describe("V1Client", () => {
                     address2: "address2",
                     city: "city",
                     state: "AA",
+                    country: "country",
+                    administrative_area: "administrative_area",
                     zip_code: "zip_code",
                 },
                 clinical_trials: [
@@ -748,6 +762,8 @@ describe("V1Client", () => {
                         address2: "address2",
                         city: "city",
                         state: "AA",
+                        country: "country",
+                        administrativeArea: "administrative_area",
                         zipCode: "zip_code",
                     },
                     clinicalTrials: [
@@ -853,6 +869,8 @@ describe("V1Client", () => {
                     address2: "address2",
                     city: "city",
                     state: "AA",
+                    country: "country",
+                    administrative_area: "administrative_area",
                     zip_code: "zip_code",
                 },
                 clinical_trials: [
@@ -949,6 +967,8 @@ describe("V1Client", () => {
                         address2: "address2",
                         city: "city",
                         state: "AA",
+                        country: "country",
+                        administrativeArea: "administrative_area",
                         zipCode: "zip_code",
                     },
                     clinicalTrials: [

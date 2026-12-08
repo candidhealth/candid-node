@@ -846,4 +846,105 @@ export class V1Client {
             rawResponse: _response.rawResponse,
         };
     }
+
+    /**
+     * @beta This endpoint is in development and may change.
+     *
+     * Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+     * sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+     * the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+     *
+     * @param {CandidApi.preEncounter.eligibilityChecks.v1.MbiLookupRequest} request
+     * @param {V1Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.preEncounter.eligibilityChecks.v1.mbiLookup({
+     *         provider: {
+     *             npi: "npi"
+     *         },
+     *         subscriber: {
+     *             firstName: "first_name",
+     *             lastName: "last_name",
+     *             dateOfBirth: "date_of_birth"
+     *         }
+     *     })
+     */
+    public mbiLookup(
+        request: CandidApi.preEncounter.eligibilityChecks.v1.MbiLookupRequest,
+        requestOptions?: V1Client.RequestOptions,
+    ): core.HttpResponsePromise<
+        core.APIResponse<
+            CandidApi.preEncounter.eligibilityChecks.v1.MbiLookupResponse,
+            CandidApi.preEncounter.eligibilityChecks.v1.mbiLookup.Error
+        >
+    > {
+        return core.HttpResponsePromise.fromPromise(this.__mbiLookup(request, requestOptions));
+    }
+
+    private async __mbiLookup(
+        request: CandidApi.preEncounter.eligibilityChecks.v1.MbiLookupRequest,
+        requestOptions?: V1Client.RequestOptions,
+    ): Promise<
+        core.WithRawResponse<
+            core.APIResponse<
+                CandidApi.preEncounter.eligibilityChecks.v1.MbiLookupResponse,
+                CandidApi.preEncounter.eligibilityChecks.v1.mbiLookup.Error
+            >
+        >
+    > {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (
+                        (await core.Supplier.get(this._options.environment)) ??
+                        environments.CandidApiEnvironment.Production
+                    ).preEncounter,
+                "/eligibility-checks/v1/mbi-lookup",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: serializers.preEncounter.eligibilityChecks.v1.MbiLookupRequest.jsonOrThrow(request, {
+                unrecognizedObjectKeys: "strip",
+            }),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: {
+                    ok: true,
+                    body: serializers.preEncounter.eligibilityChecks.v1.MbiLookupResponse.parseOrThrow(_response.body, {
+                        unrecognizedObjectKeys: "passthrough",
+                        allowUnrecognizedUnionMembers: true,
+                        allowUnrecognizedEnumValues: true,
+                        breadcrumbsPrefix: ["response"],
+                    }),
+                    headers: _response.headers,
+                    rawResponse: _response.rawResponse,
+                },
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        return {
+            data: {
+                ok: false,
+                error: CandidApi.preEncounter.eligibilityChecks.v1.mbiLookup.Error._unknown(_response.error),
+                rawResponse: _response.rawResponse,
+            },
+            rawResponse: _response.rawResponse,
+        };
+    }
 }

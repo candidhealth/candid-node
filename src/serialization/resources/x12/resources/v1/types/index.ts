@@ -8,6 +8,7 @@ export * from "./TypeOfAdmissionOrVisitCode";
 export * from "./TypeOfBillComposite";
 export * from "./TypeOfBillCompositeBase";
 export * from "./TypeOfBillCompositeUpdate";
+export * from "./TypeOfBillCompositeUpdateOptional";
 export * from "./TypeOfBillFrequencyCode";
 export * from "./TypeOfCareCode";
 export * from "./TypeOfFacilityCode";

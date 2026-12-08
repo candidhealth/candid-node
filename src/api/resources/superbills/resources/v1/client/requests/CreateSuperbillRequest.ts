@@ -25,4 +25,6 @@ export interface CreateSuperbillRequest {
     includeMergedPatientData?: boolean;
     /** If true, adjustment, insurance paid, patient responsibility, and balance amounts are shown for claims that are not yet finalized, reflecting their current state. These amounts may change as remaining payers adjudicate. Defaults to false, which shows these amounts only for finalized claims. */
     includeUnfinalizedClaimFinancials?: boolean;
+    /** If true, each claim is followed by an itemized list of the payments and adjustments posted to it, in order by post date. Voided, reverted, and payer-reversed transactions are omitted. Only applies to claims whose financial amounts are shown (see include_unfinalized_claim_financials). Defaults to false. */
+    includeTransactionDetail?: boolean;
 }

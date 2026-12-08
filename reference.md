@@ -867,6 +867,454 @@ await client.chargeCapture.v1.findByMetadata({
 </dl>
 </details>
 
+## ChargeEntry V1
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">create</a>({ ...params }) -> core.APIResponse&lt;CandidApi.ChargeEntry, CandidApi.chargeEntry.v1.create.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.create({
+    data: {},
+    chargeExternalId: "charge_external_id",
+    patientExternalId: "patient_external_id",
+    status: "planned"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.chargeEntry.v1.CreateChargeEntryRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">createFromPreEncounterPatient</a>({ ...params }) -> core.APIResponse&lt;CandidApi.ChargeEntry, CandidApi.chargeEntry.v1.createFromPreEncounterPatient.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a Charge Entry from a pre-encounter patient and appointment. This endpoint is intended to be used by consumers who are managing
+patients and appointments in the pre-encounter service. Consumers who are not taking advantage
+of the pre-encounter service should use the standard create endpoint.
+
+At encounter creation time, information from the provided patient and appointment objects will be populated
+where applicable. In particular, the following fields are populated from the patient and appointment objects:
+  - Patient
+  - Referring Provider
+  - Subscriber Primary
+  - Subscriber Secondary
+  - Referral Number
+  - Responsible Party
+  - Guarantor
+
+Note that these fields should not be populated in the ChargeEntryData property of this endpoint, as they will be overwritten at encounter creation time.
+
+Utilizing this endpoint opts you into automatic updating of the encounter when the patient or appointment is updated, assuming the
+encounter has not already been submitted or adjudicated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.createFromPreEncounterPatient({
+    data: {},
+    chargeExternalId: "charge_external_id",
+    preEncounterPatientId: CandidApi.PreEncounterPatientId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+    preEncounterAppointmentIds: [CandidApi.PreEncounterAppointmentId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), CandidApi.PreEncounterAppointmentId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32")],
+    status: "planned"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.chargeEntry.v1.CreateChargeEntryFromPreEncounterRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">update</a>(charge_entry_id, { ...params }) -> core.APIResponse&lt;CandidApi.ChargeEntry, CandidApi.chargeEntry.v1.update.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a Charge Entry. The status of a Charge Entry cannot be changed through this endpoint; use set_status instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.update(CandidApi.ChargeEntryId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"));
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**charge_entry_id:** `CandidApi.ChargeEntryId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.chargeEntry.v1.ChargeEntryUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">setStatus</a>(charge_entry_id, { ...params }) -> core.APIResponse&lt;CandidApi.ChargeEntry, CandidApi.chargeEntry.v1.setStatus.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set the status of a Charge Entry. Only Charge Entries in the billable status are eligible to become claims.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.setStatus(CandidApi.ChargeEntryId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), {
+    status: "planned"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**charge_entry_id:** `CandidApi.ChargeEntryId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.chargeEntry.v1.SetChargeEntryStatusRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">get</a>(charge_entry_id) -> core.APIResponse&lt;CandidApi.ChargeEntry, CandidApi.chargeEntry.v1.get.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.get(CandidApi.ChargeEntryId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"));
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**charge_entry_id:** `CandidApi.ChargeEntryId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">getAll</a>({ ...params }) -> core.APIResponse&lt;CandidApi.ChargeEntryPage, CandidApi.chargeEntry.v1.getAll.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.getAll();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.chargeEntry.v1.GetAllChargeEntriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.chargeEntry.v1.<a href="/src/api/resources/chargeEntry/resources/v1/client/Client.ts">findByMetadata</a>({ ...params }) -> core.APIResponse&lt;CandidApi.ChargeEntryPage, CandidApi.chargeEntry.v1.findByMetadata.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.chargeEntry.v1.findByMetadata({
+    metadata: [{
+            schemaId: CandidApi.SchemaId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+            content: {
+                "content": {
+                    "key": "value"
+                }
+            }
+        }, {
+            schemaId: CandidApi.SchemaId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+            content: {
+                "content": {
+                    "key": "value"
+                }
+            }
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.chargeEntry.v1.FindChargeEntriesByMetadataRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Contracts V2
 <details><summary><code>client.contracts.v2.<a href="/src/api/resources/contracts/resources/v2/client/Client.ts">get</a>(contract_id, { ...params }) -> core.APIResponse&lt;CandidApi.ContractWithProviders, CandidApi.contracts.v2.get.Error&gt;</code></summary>
 <dl>
@@ -15673,6 +16121,80 @@ await client.preEncounter.eligibilityChecks.v1.coordinationOfBenefits({
 <dd>
 
 **request:** `CandidApi.CoordinationOfBenefitsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.preEncounter.eligibilityChecks.v1.<a href="/src/api/resources/preEncounter/resources/eligibilityChecks/resources/v1/client/Client.ts">mbiLookup</a>({ ...params }) -> core.APIResponse&lt;CandidApi.MbiLookupResponse, CandidApi.preEncounter.eligibilityChecks.v1.mbiLookup.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.preEncounter.eligibilityChecks.v1.mbiLookup({
+    provider: {
+        npi: "npi"
+    },
+    subscriber: {
+        firstName: "first_name",
+        lastName: "last_name",
+        dateOfBirth: "date_of_birth"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.MbiLookupRequest` 
     
 </dd>
 </dl>

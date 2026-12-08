@@ -227,6 +227,12 @@ export const ProcedureModifier = {
     /**
      * Item furnished in conjunction with parenteral enteral nutrition (pen) services */
     Ba: "BA",
+    /**
+     * Telehealth furnished through a virtual platform where the practitioner contracts with, or has a payment arrangement with, the platform entity */
+    Bb: "BB",
+    /**
+     * Telehealth services furnished incident to a physician's or practitioner's professional service */
+    Bc: "BC",
     Bg: "BG",
     /**
      * Special acquisition of blood and blood products */

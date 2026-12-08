@@ -92,6 +92,8 @@ export const ProcedureModifier: core.serialization.Schema<
     "AT",
     "AZ",
     "BA",
+    "BB",
+    "BC",
     "BG",
     "BL",
     "BO",
@@ -520,6 +522,8 @@ export declare namespace ProcedureModifier {
         | "AT"
         | "AZ"
         | "BA"
+        | "BB"
+        | "BC"
         | "BG"
         | "BL"
         | "BO"

@@ -13,6 +13,8 @@ export const StreetAddressOptionalBase: core.serialization.ObjectSchema<
     address2: core.serialization.string().optional(),
     city: core.serialization.string().optional(),
     state: State.optional(),
+    country: core.serialization.string().optional(),
+    administrativeArea: core.serialization.property("administrative_area", core.serialization.string().optional()),
     zipCode: core.serialization.property("zip_code", core.serialization.string().optional()),
 });
 
@@ -22,6 +24,8 @@ export declare namespace StreetAddressOptionalBase {
         address2?: string | null;
         city?: string | null;
         state?: State.Raw | null;
+        country?: string | null;
+        administrative_area?: string | null;
         zip_code?: string | null;
     }
 }

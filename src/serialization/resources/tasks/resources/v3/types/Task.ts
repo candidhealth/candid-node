@@ -3,7 +3,9 @@
 import type * as CandidApi from "../../../../../../api/index";
 import * as core from "../../../../../../core";
 import type * as serializers from "../../../../../index";
+import { AgentJobId } from "../../../../commons/types/AgentJobId";
 import { EncounterId } from "../../../../commons/types/EncounterId";
+import { InsightId } from "../../../../commons/types/InsightId";
 import { OrganizationId } from "../../../../commons/types/OrganizationId";
 import { TaskId } from "../../../../commons/types/TaskId";
 import { UserId } from "../../../../commons/types/UserId";
@@ -37,6 +39,8 @@ export const Task: core.serialization.ObjectSchema<serializers.tasks.v3.Task.Raw
         category: TaskCategory.optional(),
         configurableRuleId: core.serialization.property("configurable_rule_id", ConfigurableRuleId.optional()),
         persistedRuleId: core.serialization.property("persisted_rule_id", RuleId.optional()),
+        agentJobId: core.serialization.property("agent_job_id", AgentJobId.optional()),
+        insightId: core.serialization.property("insight_id", InsightId.optional()),
         organizationId: core.serialization.property("organization_id", OrganizationId.optional()),
         createdBy: core.serialization.property("created_by", UserId.optional()),
     });
@@ -63,6 +67,8 @@ export declare namespace Task {
         category?: TaskCategory.Raw | null;
         configurable_rule_id?: ConfigurableRuleId.Raw | null;
         persisted_rule_id?: RuleId.Raw | null;
+        agent_job_id?: AgentJobId.Raw | null;
+        insight_id?: InsightId.Raw | null;
         organization_id?: OrganizationId.Raw | null;
         created_by?: UserId.Raw | null;
     }

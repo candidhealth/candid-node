@@ -4,6 +4,7 @@ import { AuthClient } from "./api/resources/auth/client/Client";
 import { BillingNotesClient } from "./api/resources/billingNotes/client/Client";
 import { ChargeCaptureClient } from "./api/resources/chargeCapture/client/Client";
 import { ChargeCaptureBundlesClient } from "./api/resources/chargeCaptureBundles/client/Client";
+import { ChargeEntryClient } from "./api/resources/chargeEntry/client/Client";
 import { ContractsClient } from "./api/resources/contracts/client/Client";
 import { CredentialingClient } from "./api/resources/credentialing/client/Client";
 import { CustomSchemasClient } from "./api/resources/customSchemas/client/Client";
@@ -62,6 +63,7 @@ export class CandidApiClient {
     protected _billingNotes: BillingNotesClient | undefined;
     protected _chargeCaptureBundles: ChargeCaptureBundlesClient | undefined;
     protected _chargeCapture: ChargeCaptureClient | undefined;
+    protected _chargeEntry: ChargeEntryClient | undefined;
     protected _contracts: ContractsClient | undefined;
     protected _credentialing: CredentialingClient | undefined;
     protected _customSchemas: CustomSchemasClient | undefined;
@@ -122,6 +124,10 @@ export class CandidApiClient {
 
     public get chargeCapture(): ChargeCaptureClient {
         return (this._chargeCapture ??= new ChargeCaptureClient(this._options));
+    }
+
+    public get chargeEntry(): ChargeEntryClient {
+        return (this._chargeEntry ??= new ChargeEntryClient(this._options));
     }
 
     public get contracts(): ContractsClient {

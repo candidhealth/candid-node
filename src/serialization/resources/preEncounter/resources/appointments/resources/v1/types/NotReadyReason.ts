@@ -22,6 +22,7 @@ export const NotReadyReason: core.serialization.Schema<
     "NEW_INSURANCE",
     "PRIOR_APPOINTMENT_NOT_READY",
     "NO_COVERAGE",
+    "COPAY_UPDATED",
     "ERROR",
     "MANUAL",
 ]);
@@ -42,6 +43,7 @@ export declare namespace NotReadyReason {
         | "NEW_INSURANCE"
         | "PRIOR_APPOINTMENT_NOT_READY"
         | "NO_COVERAGE"
+        | "COPAY_UPDATED"
         | "ERROR"
         | "MANUAL";
 }
