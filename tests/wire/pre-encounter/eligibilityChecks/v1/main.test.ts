@@ -2418,7 +2418,6 @@ describe("V1Client", () => {
                     "followupAction?": "followupAction?",
                 },
             ],
-            raw_response: { key: "value" },
         };
 
         server
@@ -2466,9 +2465,6 @@ describe("V1Client", () => {
                         followupAction: "followupAction?",
                     },
                 ],
-                rawResponse: {
-                    key: "value",
-                },
             },
             ok: true,
             headers: expect.any(Object),

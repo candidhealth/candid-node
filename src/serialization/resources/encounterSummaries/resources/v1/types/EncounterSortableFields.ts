@@ -16,6 +16,7 @@ export const EncounterSortableFields: core.serialization.Schema<
     "secondary_payer_id",
     "status",
     "patient_name",
+    "patient_last_name",
     "billing_provider_tax_id",
     "billing_provider_npi",
     "rendering_provider_npi",
@@ -59,6 +60,7 @@ export declare namespace EncounterSortableFields {
         | "secondary_payer_id"
         | "status"
         | "patient_name"
+        | "patient_last_name"
         | "billing_provider_tax_id"
         | "billing_provider_npi"
         | "rendering_provider_npi"

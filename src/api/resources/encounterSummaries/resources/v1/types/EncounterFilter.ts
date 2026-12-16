@@ -52,6 +52,11 @@ export interface EncounterFilter {
     externalId?: CandidApi.encounterSummaries.v1.StringFilter;
     claimId?: CandidApi.encounterSummaries.v1.UuidSetFilter;
     patientExternalId?: CandidApi.encounterSummaries.v1.StringFilter;
+    /**
+     * Filter on the patient's last name, case-insensitively. The range modes compare name prefixes, so both bounds
+     * are inclusive: min "A" and max "F" match every last name starting with A through F, including "Fox".
+     */
+    patientLastName?: CandidApi.encounterSummaries.v1.RangeableStringFilter;
     patientState?: CandidApi.encounterSummaries.v1.SetFilter;
     billableStatus?: CandidApi.encounterSummaries.v1.SetFilter;
     responsibleParty?: CandidApi.encounterSummaries.v1.SetFilter;

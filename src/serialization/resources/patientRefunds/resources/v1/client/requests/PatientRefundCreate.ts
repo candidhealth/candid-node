@@ -20,6 +20,7 @@ export const PatientRefundCreate: core.serialization.Schema<
     allocations: core.serialization.list(AllocationCreate),
     invoice: InvoiceId.optional(),
     refundReason: core.serialization.property("refund_reason", RefundReason.optional()),
+    sourceInternalId: core.serialization.property("source_internal_id", core.serialization.string().optional()),
     allocationRestrictions: core.serialization.property(
         "allocation_restrictions",
         core.serialization.list(AllocationRestrictionCreate).optional(),
@@ -36,6 +37,7 @@ export declare namespace PatientRefundCreate {
         allocations: AllocationCreate.Raw[];
         invoice?: InvoiceId.Raw | null;
         refund_reason?: RefundReason.Raw | null;
+        source_internal_id?: string | null;
         allocation_restrictions?: AllocationRestrictionCreate.Raw[] | null;
         raise_on_overdraft?: boolean | null;
     }

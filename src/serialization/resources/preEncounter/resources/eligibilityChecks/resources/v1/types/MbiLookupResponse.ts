@@ -19,7 +19,6 @@ export const MbiLookupResponse: core.serialization.ObjectSchema<
         core.serialization.string().optional(),
     ),
     errors: core.serialization.list(EligibilityCheckErrorDetails).optional(),
-    rawResponse: core.serialization.property("raw_response", core.serialization.unknown().optional()),
 });
 
 export declare namespace MbiLookupResponse {
@@ -31,6 +30,5 @@ export declare namespace MbiLookupResponse {
         part_b_effective_date?: string | null;
         medicare_advantage_plan?: string | null;
         errors?: EligibilityCheckErrorDetails.Raw[] | null;
-        raw_response?: unknown | null;
     }
 }

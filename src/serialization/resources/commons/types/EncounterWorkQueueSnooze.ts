@@ -4,6 +4,7 @@ import type * as CandidApi from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { SnoozeReason } from "./SnoozeReason";
+import { SnoozeReasonId } from "./SnoozeReasonId";
 import { WorkQueueSnoozeId } from "./WorkQueueSnoozeId";
 
 export const EncounterWorkQueueSnooze: core.serialization.ObjectSchema<
@@ -14,6 +15,8 @@ export const EncounterWorkQueueSnooze: core.serialization.ObjectSchema<
     createdBy: core.serialization.property("created_by", core.serialization.string()),
     updatedBy: core.serialization.property("updated_by", core.serialization.string().optional()),
     snoozeReason: core.serialization.property("snooze_reason", SnoozeReason),
+    snoozeReasonId: core.serialization.property("snooze_reason_id", SnoozeReasonId),
+    snoozeReasonLabel: core.serialization.property("snooze_reason_label", core.serialization.string()),
     comments: core.serialization.string().optional(),
     startDate: core.serialization.property("start_date", core.serialization.string()),
     endDate: core.serialization.property("end_date", core.serialization.string()),
@@ -25,6 +28,8 @@ export declare namespace EncounterWorkQueueSnooze {
         created_by: string;
         updated_by?: string | null;
         snooze_reason: SnoozeReason.Raw;
+        snooze_reason_id: SnoozeReasonId.Raw;
+        snooze_reason_label: string;
         comments?: string | null;
         start_date: string;
         end_date: string;

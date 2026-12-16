@@ -124,6 +124,7 @@ export const PreServiceEncounterCreate: core.serialization.ObjectSchema<
         "property_casualty_patient_identifier",
         PropertyCasualtyPatientIdentifierCreate.optional(),
     ),
+    admissionDate: core.serialization.property("admission_date", core.serialization.string().optional()),
     admissionHour: core.serialization.property("admission_hour", core.serialization.number().optional()),
     admissionTypeCode: core.serialization.property("admission_type_code", TypeOfAdmissionOrVisitCode.optional()),
     admissionSourceCode: core.serialization.property(
@@ -182,6 +183,7 @@ export declare namespace PreServiceEncounterCreate {
         accident_date?: string | null;
         initial_treatment_date?: string | null;
         property_casualty_patient_identifier?: PropertyCasualtyPatientIdentifierCreate.Raw | null;
+        admission_date?: string | null;
         admission_hour?: number | null;
         admission_type_code?: TypeOfAdmissionOrVisitCode.Raw | null;
         admission_source_code?: PointOfOriginForAdmissionOrVisitCode.Raw | null;

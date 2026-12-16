@@ -30,6 +30,4 @@ export interface MbiLookupResponse {
      * code and not exclusive to that cause.
      */
     errors?: CandidApi.preEncounter.eligibilityChecks.v1.EligibilityCheckErrorDetails[];
-    /** Raw passthrough of Stedi's full 271 response. */
-    rawResponse?: unknown;
 }

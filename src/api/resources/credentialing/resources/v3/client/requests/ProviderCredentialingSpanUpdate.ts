@@ -11,7 +11,7 @@ export interface ProviderCredentialingSpanUpdate {
     contractingProviderId?: string;
     /** The payer doing the credentialing. */
     credentialingPayer?: CandidApi.credentialing.v3.CredentialingCreatePayer;
-    /** Start date of the credentialing span. */
+    /** Start date of the credentialing span. Sending `null` explicitly clears the existing start date; omit this field to leave it unchanged. */
     startDate?: string;
     /** End date of the credentialing span. */
     endDate?: string;

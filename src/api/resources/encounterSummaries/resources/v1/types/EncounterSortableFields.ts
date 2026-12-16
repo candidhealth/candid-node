@@ -9,6 +9,7 @@ export const EncounterSortableFields = {
     SecondaryPayerId: "secondary_payer_id",
     ClaimStatus: "status",
     PatientName: "patient_name",
+    PatientLastName: "patient_last_name",
     BillingProviderTaxId: "billing_provider_tax_id",
     BillingProviderNpi: "billing_provider_npi",
     RenderingProviderNpi: "rendering_provider_npi",

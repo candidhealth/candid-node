@@ -68,6 +68,7 @@ export * from "./SchemaId";
 export * from "./ServiceLineId";
 export * from "./ServiceLineUnits";
 export * from "./SnoozeReason";
+export * from "./SnoozeReasonId";
 export * from "./SortDirection";
 export * from "./SourceOfPaymentCode";
 export * from "./State";

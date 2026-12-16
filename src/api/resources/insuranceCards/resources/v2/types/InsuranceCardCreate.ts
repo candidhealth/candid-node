@@ -10,7 +10,7 @@ export interface InsuranceCardCreate extends CandidApi.insuranceCards.v2.Insuran
     rxPcn?: string;
     imageUrlFront?: string;
     imageUrlBack?: string;
-    /** Set to PAYER_PLAN_GROUP to use Payer Plans for automatic payer resolution. See Payer Information documentation for details. */
+    /** Set to PAYER_PLAN_GROUP to use Payer Plans for automatic payer resolution. When set to PAYER_PLAN_GROUP, payer_id and payer_name are ignored and resolved from payer_plan_group_name, so any value may be passed for them. If payer_plan_group_id is also provided, it must belong to the resolved payer. See Payer Information documentation for details. */
     emrPayerCrosswalk?: CandidApi.EmrPayerCrosswalk;
     /** When using emr_payer_crosswalk set to PAYER_PLAN_GROUP, specify the payer plan name here. See Payer Information documentation for details. */
     payerPlanGroupName?: string;

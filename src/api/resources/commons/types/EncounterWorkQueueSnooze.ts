@@ -7,6 +7,9 @@ export interface EncounterWorkQueueSnooze {
     createdBy: string;
     updatedBy?: string;
     snoozeReason: CandidApi.SnoozeReason;
+    /** The built-in or custom snooze reason. `snooze_reason` is `Other` for custom reasons. */
+    snoozeReasonId: CandidApi.SnoozeReasonId;
+    snoozeReasonLabel: string;
     comments?: string;
     startDate: string;
     endDate: string;

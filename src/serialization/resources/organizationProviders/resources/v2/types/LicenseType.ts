@@ -121,6 +121,8 @@ export const LicenseType: core.serialization.Schema<
     "SWT",
     "IMFT",
     "RT",
+    "BT",
+    "ABAT",
 ]);
 
 export declare namespace LicenseType {
@@ -237,5 +239,7 @@ export declare namespace LicenseType {
         | "EdD"
         | "SWT"
         | "IMFT"
-        | "RT";
+        | "RT"
+        | "BT"
+        | "ABAT";
 }

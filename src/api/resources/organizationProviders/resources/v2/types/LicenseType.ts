@@ -114,5 +114,7 @@ export const LicenseType = {
     Swt: "SWT",
     Imft: "IMFT",
     Rt: "RT",
+    Bt: "BT",
+    Abat: "ABAT",
 } as const;
 export type LicenseType = (typeof LicenseType)[keyof typeof LicenseType];

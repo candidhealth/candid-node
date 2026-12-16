@@ -58,6 +58,7 @@ export const EncounterFilter: core.serialization.ObjectSchema<
     externalId: core.serialization.property("external_id", StringFilter.optional()),
     claimId: core.serialization.property("claim_id", UuidSetFilter.optional()),
     patientExternalId: core.serialization.property("patient_external_id", StringFilter.optional()),
+    patientLastName: core.serialization.property("patient_last_name", RangeableStringFilter.optional()),
     patientState: core.serialization.property("patient_state", SetFilter.optional()),
     billableStatus: core.serialization.property("billable_status", SetFilter.optional()),
     responsibleParty: core.serialization.property("responsible_party", SetFilter.optional()),
@@ -141,6 +142,7 @@ export declare namespace EncounterFilter {
         external_id?: StringFilter.Raw | null;
         claim_id?: UuidSetFilter.Raw | null;
         patient_external_id?: StringFilter.Raw | null;
+        patient_last_name?: RangeableStringFilter.Raw | null;
         patient_state?: SetFilter.Raw | null;
         billable_status?: SetFilter.Raw | null;
         responsible_party?: SetFilter.Raw | null;

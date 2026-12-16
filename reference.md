@@ -3699,6 +3699,21 @@ await client.credentialing.v2.delete(CandidApi.ProviderCredentialingSpanId("d5e9
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+**Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -4251,6 +4266,21 @@ await client.credentialing.v3.delete(CandidApi.ProviderCredentialingSpanId("d5e9
 <details><summary><code>client.credentialing.v3.<a href="/src/api/resources/credentialing/resources/v3/client/Client.ts">update</a>(provider_credentialing_id, { ...params }) -> core.APIResponse&lt;CandidApi.ProviderCredentialingSpan, CandidApi.credentialing.v3.update.Error&gt;</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+**Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 

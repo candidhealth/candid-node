@@ -150,6 +150,13 @@ export interface PreServiceEncounterCreate {
     /** Patient identifier for Property and Casualty claims. 837p Loop 2010CA. */
     propertyCasualtyPatientIdentifier?: CandidApi.propertyAndCasualty.v1.PropertyCasualtyPatientIdentifierCreate;
     /**
+     * 837p Loop2300 DTP*435, CMS-1500 Box 18 or UB-04 Form Locator 12.
+     * Required on all ambulance claims when the patient was known to be admitted to the hospital.
+     * OR
+     * Required on all claims involving inpatient medical visits.
+     */
+    admissionDate?: string;
+    /**
      * 837i Loop 2300 DTP-03
      * Extension of the admission date with hour (0-23 integer) details.
      */

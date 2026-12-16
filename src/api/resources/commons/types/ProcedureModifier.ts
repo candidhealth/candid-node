@@ -225,6 +225,12 @@ export const ProcedureModifier = {
      * Physician providing a service in a dental health professional shortage area for the purpose of an EHR incentive payment */
     Az: "AZ",
     /**
+     * Visit complexity inherent to new or established office/outpatient or home or residence evaluation and management service, associated with medical care services that serve as the continuing focal point for all needed health care services and/or with medical care services that are part of ongoing care related to a patient's single, serious condition or a complex condition */
+    B1: "B1",
+    /**
+     * Visit complexity inherent to new or established office/outpatient or home or residence evaluation and management service, associated with medical care services furnished by a participant or practitioner participating in a Medicare accountable care organization. Services must serve as the continuing focal point for all needed health care services and/or be part of ongoing care related to a patient's single, serious condition or complex condition */
+    B2: "B2",
+    /**
      * Item furnished in conjunction with parenteral enteral nutrition (pen) services */
     Ba: "BA",
     /**

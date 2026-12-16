@@ -982,6 +982,9 @@ export class V2Client {
     }
 
     /**
+     * Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+     * **Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+     *
      * @param {CandidApi.ProviderCredentialingSpanId} provider_credentialing_id
      * @param {CandidApi.credentialing.v2.ProviderCredentialingSpanUpdate} request
      * @param {V2Client.RequestOptions} requestOptions - Request-specific configuration.
