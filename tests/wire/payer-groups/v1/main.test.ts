@@ -182,4 +182,98 @@ describe("V1Client", () => {
             rawResponse: expect.any(Object),
         });
     });
+
+    test("createPayerPlan", async () => {
+        const server = mockServerPool.createServer();
+        mockOAuthScheme(server);
+
+        const client = new CandidApiClient({
+            maxRetries: 0,
+            clientId: "YOUR_CLIENT_ID",
+            clientSecret: "YOUR_CLIENT_SECRET",
+            environment: { candidApi: server.baseUrl, preEncounter: server.baseUrl },
+        });
+        const rawRequestBody = {
+            plan_group_name: "plan_group_name",
+            payer_uuid: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            plan_type: "09",
+        };
+        const rawResponseBody = {
+            payer_plan_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            payer: {
+                payer_uuid: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                payer_id: "payer_id",
+                payer_name: "payer_name",
+                availity_payer_name: "availity_payer_name",
+                availity_claims_payer_id: "availity_claims_payer_id",
+                availity_eligibility_id: "availity_eligibility_id",
+                availity_remittance_payer_id: "availity_remittance_payer_id",
+                street_address: {
+                    zip_plus_four_code: "zip_plus_four_code",
+                    address1: "address1",
+                    address2: "address2",
+                    city: "city",
+                    state: "AA",
+                    country: "country",
+                    administrative_area: "administrative_area",
+                    zip_code: "zip_code",
+                },
+            },
+            is_active: true,
+            organization_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            plan_group_name: "plan_group_name",
+            payer_uuid: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            plan_type: "09",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/api/payer-groups/v1/d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32/payer-plans")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.payerGroups.v1.createPayerPlan(
+            CandidApi.PayerGroupId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+            {
+                planGroupName: "plan_group_name",
+                payerUuid: CandidApi.payers.v3.PayerUuid("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+                planType: "09",
+            },
+        );
+        expect(response).toEqual({
+            body: {
+                payerPlanGroupId: CandidApi.PayerPlanGroupId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+                payer: {
+                    payerUuid: CandidApi.payers.v3.PayerUuid("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+                    payerId: "payer_id",
+                    payerName: "payer_name",
+                    availityPayerName: "availity_payer_name",
+                    availityClaimsPayerId: "availity_claims_payer_id",
+                    availityEligibilityId: "availity_eligibility_id",
+                    availityRemittancePayerId: "availity_remittance_payer_id",
+                    streetAddress: {
+                        zipPlusFourCode: "zip_plus_four_code",
+                        address1: "address1",
+                        address2: "address2",
+                        city: "city",
+                        state: "AA",
+                        country: "country",
+                        administrativeArea: "administrative_area",
+                        zipCode: "zip_code",
+                    },
+                },
+                isActive: true,
+                organizationId: CandidApi.OrganizationId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+                planGroupName: "plan_group_name",
+                payerUuid: CandidApi.payers.v3.PayerUuid("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+                planType: "09",
+            },
+            ok: true,
+            headers: expect.any(Object),
+            rawResponse: expect.any(Object),
+        });
+    });
 });

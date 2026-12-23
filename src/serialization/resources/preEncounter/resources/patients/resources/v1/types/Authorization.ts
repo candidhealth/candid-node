@@ -8,6 +8,7 @@ import { PatientServiceFacility } from "../../../../common/types/PatientServiceF
 import { PayerId } from "../../../../common/types/PayerId";
 import { Period } from "../../../../common/types/Period";
 import { AuthorizationUnit } from "./AuthorizationUnit";
+import { UtilizationGroupId } from "./UtilizationGroupId";
 
 export const Authorization: core.serialization.ObjectSchema<
     serializers.preEncounter.patients.v1.Authorization.Raw,
@@ -36,6 +37,7 @@ export const Authorization: core.serialization.ObjectSchema<
     billingProviderNpi: core.serialization.property("billing_provider_npi", core.serialization.string().optional()),
     serviceFacility: core.serialization.property("service_facility", PatientServiceFacility.optional()),
     dxCodes: core.serialization.property("dx_codes", core.serialization.list(core.serialization.string()).optional()),
+    utilizationGroupId: core.serialization.property("utilization_group_id", UtilizationGroupId.optionalNullable()),
 });
 
 export declare namespace Authorization {
@@ -54,5 +56,6 @@ export declare namespace Authorization {
         billing_provider_npi?: string | null;
         service_facility?: PatientServiceFacility.Raw | null;
         dx_codes?: string[] | null;
+        utilization_group_id?: (UtilizationGroupId.Raw | null | undefined) | null;
     }
 }

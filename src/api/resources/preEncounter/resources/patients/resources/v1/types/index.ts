@@ -37,3 +37,4 @@ export * from "./ReferralSource";
 export * from "./ReferralType";
 export * from "./ReferralUnit";
 export * from "./SpecializationCategory";
+export * from "./UtilizationGroupId";

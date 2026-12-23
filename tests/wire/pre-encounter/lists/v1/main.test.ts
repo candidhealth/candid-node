@@ -367,6 +367,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 payer_id: "payer_id",
@@ -388,6 +389,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         referrals: [
@@ -424,6 +426,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 provider: {
@@ -458,6 +461,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         primary_service_facility_id: "primary_service_facility_id",
@@ -1379,6 +1383,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 payer_id: "payer_id",
@@ -1400,6 +1405,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         referrals: [
@@ -1436,6 +1442,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 provider: {
@@ -1470,6 +1477,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         primary_service_facility_id: "primary_service_facility_id",
@@ -2576,6 +2584,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
@@ -2603,6 +2614,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             referrals: [
@@ -2651,6 +2665,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     provider: {
@@ -2697,6 +2714,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             primaryServiceFacilityId: "primary_service_facility_id",
@@ -3922,6 +3942,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
@@ -3949,6 +3972,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             referrals: [
@@ -3997,6 +4023,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     provider: {
@@ -4043,6 +4072,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             primaryServiceFacilityId: "primary_service_facility_id",
@@ -5208,6 +5240,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 payer_id: "payer_id",
@@ -5229,6 +5262,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         referrals: [
@@ -5265,6 +5299,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 provider: {
@@ -5299,6 +5334,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         primary_service_facility_id: "primary_service_facility_id",
@@ -6081,6 +6117,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 payer_id: "payer_id",
@@ -6102,6 +6139,7 @@ describe("V1Client", () => {
                                 billing_provider_npi: "billing_provider_npi",
                                 service_facility: { service_facility_id: "service_facility_id" },
                                 dx_codes: ["dx_codes", "dx_codes"],
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         referrals: [
@@ -6138,6 +6176,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                             {
                                 provider: {
@@ -6172,6 +6211,7 @@ describe("V1Client", () => {
                                 applyForAllCptCodes: true,
                                 payer_id: "payer_id",
                                 payer_name: "payer_name",
+                                utilization_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
                             },
                         ],
                         primary_service_facility_id: "primary_service_facility_id",
@@ -7189,6 +7229,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
@@ -7216,6 +7259,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             referrals: [
@@ -7264,6 +7310,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     provider: {
@@ -7310,6 +7359,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             primaryServiceFacilityId: "primary_service_facility_id",
@@ -8378,6 +8430,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
@@ -8405,6 +8460,9 @@ describe("V1Client", () => {
                                             CandidApi.preEncounter.CanonicalServiceFacilityId("service_facility_id"),
                                     },
                                     dxCodes: ["dx_codes", "dx_codes"],
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             referrals: [
@@ -8453,6 +8511,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                                 {
                                     provider: {
@@ -8499,6 +8560,9 @@ describe("V1Client", () => {
                                     applyForAllCptCodes: true,
                                     payerId: CandidApi.preEncounter.PayerId("payer_id"),
                                     payerName: "payer_name",
+                                    utilizationGroupId: CandidApi.preEncounter.patients.v1.UtilizationGroupId(
+                                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                                    ),
                                 },
                             ],
                             primaryServiceFacilityId: "primary_service_facility_id",

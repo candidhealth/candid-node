@@ -6,4 +6,8 @@ export interface ParsedResponse {
     eligibilityStatus: CandidApi.preEncounter.eligibilityChecks.v1.EligibilityStatus;
     planMetadata?: CandidApi.preEncounter.coverages.v1.PlanMetadata;
     benefits?: CandidApi.preEncounter.coverages.v1.CoverageBenefits;
+    otherCoverages?: CandidApi.preEncounter.eligibilityChecks.v1.OtherCoverage[];
+    medicaidFields?: CandidApi.preEncounter.eligibilityChecks.v1.MedicaidFields;
+    medicareId?: CandidApi.preEncounter.eligibilityChecks.v1.MedicareId;
+    planType?: CandidApi.preEncounter.eligibilityChecks.v1.PlanType;
 }

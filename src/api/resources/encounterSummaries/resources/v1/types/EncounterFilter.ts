@@ -66,6 +66,7 @@ export interface EncounterFilter {
     workQueueId?: CandidApi.encounterSummaries.v1.SetFilter;
     workQueueCategory?: CandidApi.encounterSummaries.v1.WorkQueueCategorySetFilter;
     daysInQueue?: CandidApi.encounterSummaries.v1.IntRangeFilter;
+    daysSinceUnsnoozed?: CandidApi.encounterSummaries.v1.IntRangeFilter;
     tagIds?: CandidApi.encounterSummaries.v1.SetFilter;
     staticViewId?: string;
     taskType?: CandidApi.encounterSummaries.v1.SetFilter;

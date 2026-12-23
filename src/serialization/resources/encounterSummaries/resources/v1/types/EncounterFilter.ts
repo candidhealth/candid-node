@@ -68,6 +68,7 @@ export const EncounterFilter: core.serialization.ObjectSchema<
     workQueueId: core.serialization.property("work_queue_id", SetFilter.optional()),
     workQueueCategory: core.serialization.property("work_queue_category", WorkQueueCategorySetFilter.optional()),
     daysInQueue: core.serialization.property("days_in_queue", IntRangeFilter.optional()),
+    daysSinceUnsnoozed: core.serialization.property("days_since_unsnoozed", IntRangeFilter.optional()),
     tagIds: core.serialization.property("tag_ids", SetFilter.optional()),
     staticViewId: core.serialization.property("static_view_id", core.serialization.string().optional()),
     taskType: core.serialization.property("task_type", SetFilter.optional()),
@@ -152,6 +153,7 @@ export declare namespace EncounterFilter {
         work_queue_id?: SetFilter.Raw | null;
         work_queue_category?: WorkQueueCategorySetFilter.Raw | null;
         days_in_queue?: IntRangeFilter.Raw | null;
+        days_since_unsnoozed?: IntRangeFilter.Raw | null;
         tag_ids?: SetFilter.Raw | null;
         static_view_id?: string | null;
         task_type?: SetFilter.Raw | null;

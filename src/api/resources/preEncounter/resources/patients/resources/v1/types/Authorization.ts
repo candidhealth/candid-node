@@ -22,4 +22,6 @@ export interface Authorization {
     serviceFacility?: CandidApi.preEncounter.PatientServiceFacility;
     /** When set, the authorization will only apply when at least one of these diagnosis codes is found on the claim/service lines (in addition to other criteria). */
     dxCodes?: string[];
+    /** When set, authorizations with the same `utilization_group_id` share one utilization limit across their CPT codes. Grouped authorizations must have the same authorization number, payer, units, quantity, period, billing provider NPI, service facility, and dx codes. Send this field back on updates to keep an authorization in its group, or send `null` to remove it. */
+    utilizationGroupId?: CandidApi.preEncounter.patients.v1.UtilizationGroupId | null;
 }

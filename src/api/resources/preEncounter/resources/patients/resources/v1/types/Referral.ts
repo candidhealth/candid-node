@@ -15,4 +15,6 @@ export interface Referral {
     /** When set, the referral will only apply to claims for this payer. */
     payerId?: CandidApi.preEncounter.PayerId;
     payerName?: string;
+    /** When set, referrals with the same `utilization_group_id` are grouped. Grouped referrals must have the same referral number, provider, payer, units, quantity, period, service facility, and `apply_for_all_cpt_codes`. Send this field back on updates to keep a referral in its group, or send `null` to remove it. */
+    utilizationGroupId?: CandidApi.preEncounter.patients.v1.UtilizationGroupId | null;
 }

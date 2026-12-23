@@ -8,6 +8,7 @@ import { PatientServiceFacility } from "../../../../common/types/PatientServiceF
 import { PayerId } from "../../../../common/types/PayerId";
 import { Period } from "../../../../common/types/Period";
 import { ReferralUnit } from "./ReferralUnit";
+import { UtilizationGroupId } from "./UtilizationGroupId";
 
 export const Referral: core.serialization.ObjectSchema<
     serializers.preEncounter.patients.v1.Referral.Raw,
@@ -24,6 +25,7 @@ export const Referral: core.serialization.ObjectSchema<
     applyForAllCptCodes: core.serialization.boolean().optional(),
     payerId: core.serialization.property("payer_id", PayerId.optional()),
     payerName: core.serialization.property("payer_name", core.serialization.string().optional()),
+    utilizationGroupId: core.serialization.property("utilization_group_id", UtilizationGroupId.optionalNullable()),
 });
 
 export declare namespace Referral {
@@ -39,5 +41,6 @@ export declare namespace Referral {
         applyForAllCptCodes?: boolean | null;
         payer_id?: PayerId.Raw | null;
         payer_name?: string | null;
+        utilization_group_id?: (UtilizationGroupId.Raw | null | undefined) | null;
     }
 }

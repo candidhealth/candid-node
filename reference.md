@@ -12094,6 +12094,82 @@ await client.payerGroups.v1.update(CandidApi.PayerGroupId("d5e9c84f-c2b2-4bf4-b4
 </dl>
 </details>
 
+<details><summary><code>client.payerGroups.v1.<a href="/src/api/resources/payerGroups/resources/v1/client/Client.ts">createPayerPlan</a>(payer_group_id, { ...params }) -> core.APIResponse&lt;CandidApi.PayerPlanGroup, CandidApi.payerGroups.v1.createPayerPlan.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+contracts, credentialing, and fee schedules attached to the payer group.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.payerGroups.v1.createPayerPlan(CandidApi.PayerGroupId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), {
+    planGroupName: "plan_group_name",
+    payerUuid: CandidApi.PayerUuid("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+    planType: "09"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**payer_group_id:** `CandidApi.PayerGroupId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CandidApi.MutablePayerPlanGroup` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## PayerPlanGroups V1
 <details><summary><code>client.payerPlanGroups.v1.<a href="/src/api/resources/payerPlanGroups/resources/v1/client/Client.ts">getMulti</a>({ ...params }) -> core.APIResponse&lt;CandidApi.PayerPlanGroupPage, CandidApi.payerPlanGroups.v1.getMulti.Error&gt;</code></summary>
 <dl>
@@ -17742,6 +17818,77 @@ Sets an organization external provider as deactivated. The path must contain the
 
 ```typescript
 await client.preEncounter.organizationExternalProviders.v1.deactivate(CandidApi.OrganizationExternalProviderId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), "version");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `CandidApi.OrganizationExternalProviderId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `V1Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.preEncounter.organizationExternalProviders.v1.<a href="/src/api/resources/preEncounter/resources/organizationExternalProviders/resources/v1/client/Client.ts">reactivate</a>(id, version) -> core.APIResponse&lt;void, CandidApi.preEncounter.organizationExternalProviders.v1.reactivate.Error&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.preEncounter.organizationExternalProviders.v1.reactivate(CandidApi.OrganizationExternalProviderId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), "version");
 
 ```
 </dd>

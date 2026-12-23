@@ -6,6 +6,10 @@ import type * as serializers from "../../../../../../../index";
 import { CoverageBenefits } from "../../../../coverages/resources/v1/types/CoverageBenefits";
 import { PlanMetadata } from "../../../../coverages/resources/v1/types/PlanMetadata";
 import { EligibilityStatus } from "./EligibilityStatus";
+import { MedicaidFields } from "./MedicaidFields";
+import { MedicareId } from "./MedicareId";
+import { OtherCoverage } from "./OtherCoverage";
+import { PlanType } from "./PlanType";
 
 export const ParsedResponse: core.serialization.ObjectSchema<
     serializers.preEncounter.eligibilityChecks.v1.ParsedResponse.Raw,
@@ -14,6 +18,10 @@ export const ParsedResponse: core.serialization.ObjectSchema<
     eligibilityStatus: core.serialization.property("eligibility_status", EligibilityStatus),
     planMetadata: core.serialization.property("plan_metadata", PlanMetadata.optional()),
     benefits: CoverageBenefits.optional(),
+    otherCoverages: core.serialization.property("other_coverages", core.serialization.list(OtherCoverage).optional()),
+    medicaidFields: core.serialization.property("medicaid_fields", MedicaidFields.optional()),
+    medicareId: core.serialization.property("medicare_id", MedicareId.optional()),
+    planType: core.serialization.property("plan_type", PlanType.optional()),
 });
 
 export declare namespace ParsedResponse {
@@ -21,5 +29,9 @@ export declare namespace ParsedResponse {
         eligibility_status: EligibilityStatus.Raw;
         plan_metadata?: PlanMetadata.Raw | null;
         benefits?: CoverageBenefits.Raw | null;
+        other_coverages?: OtherCoverage.Raw[] | null;
+        medicaid_fields?: MedicaidFields.Raw | null;
+        medicare_id?: MedicareId.Raw | null;
+        plan_type?: PlanType.Raw | null;
     }
 }

@@ -607,6 +607,111 @@ export class V1Client {
     }
 
     /**
+     * Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+     *
+     * @param {CandidApi.preEncounter.organizationExternalProviders.v1.OrganizationExternalProviderId} id
+     * @param {string} version
+     * @param {V1Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.preEncounter.organizationExternalProviders.v1.reactivate(CandidApi.preEncounter.organizationExternalProviders.v1.OrganizationExternalProviderId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), "version")
+     */
+    public reactivate(
+        id: CandidApi.preEncounter.organizationExternalProviders.v1.OrganizationExternalProviderId,
+        version: string,
+        requestOptions?: V1Client.RequestOptions,
+    ): core.HttpResponsePromise<
+        core.APIResponse<void, CandidApi.preEncounter.organizationExternalProviders.v1.reactivate.Error>
+    > {
+        return core.HttpResponsePromise.fromPromise(this.__reactivate(id, version, requestOptions));
+    }
+
+    private async __reactivate(
+        id: CandidApi.preEncounter.organizationExternalProviders.v1.OrganizationExternalProviderId,
+        version: string,
+        requestOptions?: V1Client.RequestOptions,
+    ): Promise<
+        core.WithRawResponse<
+            core.APIResponse<void, CandidApi.preEncounter.organizationExternalProviders.v1.reactivate.Error>
+        >
+    > {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (
+                        (await core.Supplier.get(this._options.environment)) ??
+                        environments.CandidApiEnvironment.Production
+                    ).preEncounter,
+                `/organization-external-providers/v1/${core.url.encodePathParam(serializers.preEncounter.organizationExternalProviders.v1.OrganizationExternalProviderId.jsonOrThrow(id))}/${core.url.encodePathParam(version)}`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: {
+                    ok: true,
+                    body: undefined,
+                    headers: _response.headers,
+                    rawResponse: _response.rawResponse,
+                },
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (
+                (_response.error.body as serializers.preEncounter.organizationExternalProviders.v1.reactivate.Error.Raw)
+                    ?.errorName
+            ) {
+                case "BadRequestError":
+                case "NotFoundError":
+                case "VersionConflictError":
+                    return {
+                        data: {
+                            ok: false,
+                            error: serializers.preEncounter.organizationExternalProviders.v1.reactivate.Error.parseOrThrow(
+                                _response.error
+                                    .body as serializers.preEncounter.organizationExternalProviders.v1.reactivate.Error.Raw,
+                                {
+                                    unrecognizedObjectKeys: "passthrough",
+                                    allowUnrecognizedUnionMembers: true,
+                                    allowUnrecognizedEnumValues: true,
+                                    breadcrumbsPrefix: ["response"],
+                                },
+                            ),
+                            rawResponse: _response.rawResponse,
+                        },
+                        rawResponse: _response.rawResponse,
+                    };
+            }
+        }
+
+        return {
+            data: {
+                ok: false,
+                error: CandidApi.preEncounter.organizationExternalProviders.v1.reactivate.Error._unknown(
+                    _response.error,
+                ),
+                rawResponse: _response.rawResponse,
+            },
+            rawResponse: _response.rawResponse,
+        };
+    }
+
+    /**
      * Scans up to 1000 organization external provider updates. The since query parameter is inclusive, and the result list is ordered by updatedAt ascending.
      *
      * **Polling Pattern:**

@@ -461,4 +461,121 @@ export class V1Client {
             rawResponse: _response.rawResponse,
         };
     }
+
+    /**
+     * Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+     * contracts, credentialing, and fee schedules attached to the payer group.
+     *
+     * @param {CandidApi.PayerGroupId} payer_group_id
+     * @param {CandidApi.payerPlanGroups.v1.MutablePayerPlanGroup} request
+     * @param {V1Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.payerGroups.v1.createPayerPlan(CandidApi.PayerGroupId("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"), {
+     *         planGroupName: "plan_group_name",
+     *         payerUuid: CandidApi.payers.v3.PayerUuid("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32"),
+     *         planType: "09"
+     *     })
+     */
+    public createPayerPlan(
+        payer_group_id: CandidApi.PayerGroupId,
+        request: CandidApi.payerPlanGroups.v1.MutablePayerPlanGroup,
+        requestOptions?: V1Client.RequestOptions,
+    ): core.HttpResponsePromise<
+        core.APIResponse<CandidApi.payerPlanGroups.v1.PayerPlanGroup, CandidApi.payerGroups.v1.createPayerPlan.Error>
+    > {
+        return core.HttpResponsePromise.fromPromise(this.__createPayerPlan(payer_group_id, request, requestOptions));
+    }
+
+    private async __createPayerPlan(
+        payer_group_id: CandidApi.PayerGroupId,
+        request: CandidApi.payerPlanGroups.v1.MutablePayerPlanGroup,
+        requestOptions?: V1Client.RequestOptions,
+    ): Promise<
+        core.WithRawResponse<
+            core.APIResponse<
+                CandidApi.payerPlanGroups.v1.PayerPlanGroup,
+                CandidApi.payerGroups.v1.createPayerPlan.Error
+            >
+        >
+    > {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (
+                        (await core.Supplier.get(this._options.environment)) ??
+                        environments.CandidApiEnvironment.Production
+                    ).candidApi,
+                `/api/payer-groups/v1/${core.url.encodePathParam(serializers.PayerGroupId.jsonOrThrow(payer_group_id))}/payer-plans`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: serializers.payerPlanGroups.v1.MutablePayerPlanGroup.jsonOrThrow(request, {
+                unrecognizedObjectKeys: "strip",
+            }),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: {
+                    ok: true,
+                    body: serializers.payerPlanGroups.v1.PayerPlanGroup.parseOrThrow(_response.body, {
+                        unrecognizedObjectKeys: "passthrough",
+                        allowUnrecognizedUnionMembers: true,
+                        allowUnrecognizedEnumValues: true,
+                        breadcrumbsPrefix: ["response"],
+                    }),
+                    headers: _response.headers,
+                    rawResponse: _response.rawResponse,
+                },
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch ((_response.error.body as serializers.payerGroups.v1.createPayerPlan.Error.Raw)?.errorName) {
+                case "EntityNotFoundError":
+                case "PayerPlanGroupAlreadyExistsHttpError":
+                case "OrganizationNotAuthorizedError":
+                    return {
+                        data: {
+                            ok: false,
+                            error: serializers.payerGroups.v1.createPayerPlan.Error.parseOrThrow(
+                                _response.error.body as serializers.payerGroups.v1.createPayerPlan.Error.Raw,
+                                {
+                                    unrecognizedObjectKeys: "passthrough",
+                                    allowUnrecognizedUnionMembers: true,
+                                    allowUnrecognizedEnumValues: true,
+                                    breadcrumbsPrefix: ["response"],
+                                },
+                            ),
+                            rawResponse: _response.rawResponse,
+                        },
+                        rawResponse: _response.rawResponse,
+                    };
+            }
+        }
+
+        return {
+            data: {
+                ok: false,
+                error: CandidApi.payerGroups.v1.createPayerPlan.Error._unknown(_response.error),
+                rawResponse: _response.rawResponse,
+            },
+            rawResponse: _response.rawResponse,
+        };
+    }
 }

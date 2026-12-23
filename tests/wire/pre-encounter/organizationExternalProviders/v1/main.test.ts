@@ -741,6 +741,38 @@ describe("V1Client", () => {
         });
     });
 
+    test("reactivate", async () => {
+        const server = mockServerPool.createServer();
+        mockOAuthScheme(server);
+
+        const client = new CandidApiClient({
+            maxRetries: 0,
+            clientId: "YOUR_CLIENT_ID",
+            clientSecret: "YOUR_CLIENT_SECRET",
+            environment: { candidApi: server.baseUrl, preEncounter: server.baseUrl },
+        });
+
+        server
+            .mockEndpoint()
+            .patch("/organization-external-providers/v1/d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32/version")
+            .respondWith()
+            .statusCode(200)
+            .build();
+
+        const response = await client.preEncounter.organizationExternalProviders.v1.reactivate(
+            CandidApi.preEncounter.organizationExternalProviders.v1.OrganizationExternalProviderId(
+                "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            ),
+            "version",
+        );
+        expect(response).toEqual({
+            body: undefined,
+            ok: true,
+            headers: expect.any(Object),
+            rawResponse: expect.any(Object),
+        });
+    });
+
     test("scan", async () => {
         const server = mockServerPool.createServer();
         mockOAuthScheme(server);
